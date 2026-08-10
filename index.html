@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piel Estudio — Dermocosmética & Estética Facial</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --porcelain:#F1EFE6;
+    --sage:#6E7A5E;
+    --sage-deep:#3F4A38;
+    --ink:#2B2A26;
+    --clay:#BE8B78;
+    --clay-2:#A9705C;
+    --line:rgba(43,42,38,.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--porcelain);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+  }
+  .font-display{font-family:'Newsreader',serif; font-optical-sizing:auto;}
+  .eyebrow{
+    font-size:.72rem;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+  }
+
+  /* Soft breathing glow — calm, slow, evokes skin luminosity rather than embers */
+  .glow{
+    position:absolute; inset:0; overflow:hidden; pointer-events:none;
+  }
+  .glow::before{
+    content:"";
+    position:absolute; left:50%; top:38%;
+    width:640px; height:640px;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(190,139,120,.28) 0%, rgba(190,139,120,0) 70%);
+    animation:breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{ opacity:.55; transform:translate(-50%,-50%) scale(1); }
+    50%{ opacity:.9; transform:translate(-50%,-50%) scale(1.08); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .glow::before{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{ border-color:var(--clay); transform:translateY(-2px); }
+
+  .step-line{
+    background:linear-gradient(180deg, var(--sage) 0%, rgba(110,122,94,.15) 100%);
+  }
+
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-4px;
+    height:1.5px;
+    background:var(--clay-2);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .nav-link:hover::after{ transform:scaleX(1); }
+
+  .focus-ring:focus-visible{
+    outline:2px solid var(--clay-2);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- NAV -->
+<header class="sticky top-0 z-40 bg-[var(--porcelain)]/90 backdrop-blur border-b" style="border-color:var(--line);">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#top" class="font-display text-xl italic focus-ring">Piel Estudio</a>
+    <nav class="hidden md:flex gap-8 text-sm" style="color:var(--sage-deep);">
+      <a href="#tratamientos" class="nav-link hover:text-[var(--ink)] focus-ring">Tratamientos</a>
+      <a href="#proceso" class="nav-link hover:text-[var(--ink)] focus-ring">Cómo trabajamos</a>
+      <a href="#nosotros" class="nav-link hover:text-[var(--ink)] focus-ring">Nosotros</a>
+      <a href="#contacto" class="nav-link hover:text-[var(--ink)] focus-ring">Contacto</a>
+    </nav>
+    <a href="https://wa.me/5493511234567?text=Hola!%20Quiero%20consultar%20por%20un%20turno" target="_blank" rel="noopener"
+       class="hidden md:inline-flex items-center gap-2 text-white text-sm font-medium px-4 py-2 rounded-sm transition-colors focus-ring"
+       style="background:var(--sage-deep);">
+      Reservar turno
+    </a>
+    <button id="menuBtn" class="md:hidden focus-ring" aria-label="Abrir menú">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-3 text-sm" style="color:var(--sage-deep);">
+    <a href="#tratamientos" class="focus-ring">Tratamientos</a>
+    <a href="#proceso" class="focus-ring">Cómo trabajamos</a>
+    <a href="#nosotros" class="focus-ring">Nosotros</a>
+    <a href="#contacto" class="focus-ring">Contacto</a>
+    <a href="https://wa.me/5493511234567" class="font-medium focus-ring" style="color:var(--clay-2);">Reservar turno →</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="relative overflow-hidden">
+  <div class="glow"></div>
+  <div class="max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32 relative text-center">
+    <p class="eyebrow mb-5">DERMOCOSMÉTICA · ESTÉTICA FACIAL</p>
+    <h1 class="font-display text-5xl md:text-7xl leading-[1.05] max-w-3xl mx-auto" style="color:var(--sage-deep);">
+      Piel tratada con criterio, <em class="italic">no con promesas</em>
+    </h1>
+    <p class="mt-6 max-w-lg mx-auto text-lg" style="color:var(--ink);opacity:.8;">
+      Diagnóstico real antes de cualquier tratamiento. Protocolos pensados para tu piel, en Nueva Córdoba.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-4 justify-center">
+      <a href="https://wa.me/5493511234567?text=Hola!%20Quiero%20consultar%20por%20un%20turno" target="_blank" rel="noopener"
+         class="text-white font-medium px-6 py-3 rounded-sm transition-colors focus-ring" style="background:var(--clay-2);">
+        Reservar consulta
+      </a>
+      <a href="#tratamientos" class="border px-6 py-3 rounded-sm transition-colors focus-ring" style="border-color:var(--sage);">
+        Ver tratamientos
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TRATAMIENTOS -->
+<section id="tratamientos" class="max-w-6xl mx-auto px-6 py-20">
+  <p class="eyebrow mb-3">EL MENÚ DE TRATAMIENTOS</p>
+  <h2 class="font-display text-3xl md:text-4xl mb-12" style="color:var(--sage-deep);">Qué ofrecemos</h2>
+
+  <div class="grid md:grid-cols-3 gap-5">
+    <div class="card rounded-sm p-6">
+      <h3 class="font-display text-xl mb-1">Limpieza facial profunda</h3>
+      <p class="text-sm mb-4" style="color:var(--ink);opacity:.7;">45 min · extracción + hidratación</p>
+      <span class="text-sm font-medium" style="color:var(--clay-2);">Desde $9.500</span>
+    </div>
+    <div class="card rounded-sm p-6">
+      <h3 class="font-display text-xl mb-1">Peeling químico</h3>
+      <p class="text-sm mb-4" style="color:var(--ink);opacity:.7;">30 min · renovación celular</p>
+      <span class="text-sm font-medium" style="color:var(--clay-2);">Desde $11.200</span>
+    </div>
+    <div class="card rounded-sm p-6">
+      <h3 class="font-display text-xl mb-1">Radiofrecuencia facial</h3>
+      <p class="text-sm mb-4" style="color:var(--ink);opacity:.7;">40 min · firmeza y tono</p>
+      <span class="text-sm font-medium" style="color:var(--clay-2);">Desde $14.800</span>
+    </div>
+    <div class="card rounded-sm p-6">
+      <h3 class="font-display text-xl mb-1">Microdermoabrasión</h3>
+      <p class="text-sm mb-4" style="color:var(--ink);opacity:.7;">35 min · textura pareja</p>
+      <span class="text-sm font-medium" style="color:var(--clay-2);">Desde $10.600</span>
+    </div>
+    <div class="card rounded-sm p-6">
+      <h3 class="font-display text-xl mb-1">Dermaplaning</h3>
+      <p class="text-sm mb-4" style="color:var(--ink);opacity:.7;">30 min · piel lisa, luminosa</p>
+      <span class="text-sm font-medium" style="color:var(--clay-2);">Desde $9.900</span>
+    </div>
+    <div class="card rounded-sm p-6">
+      <h3 class="font-display text-xl mb-1">Hidratación profunda + LED</h3>
+      <p class="text-sm mb-4" style="color:var(--ink);opacity:.7;">50 min · reparación e hidratación</p>
+      <span class="text-sm font-medium" style="color:var(--clay-2);">Desde $12.400</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" class="border-y" style="background:#fff; border-color:var(--line);">
+  <div class="max-w-4xl mx-auto px-6 py-20">
+    <p class="eyebrow mb-3">CÓMO TRABAJAMOS</p>
+    <h2 class="font-display text-3xl md:text-4xl mb-14" style="color:var(--sage-deep);">Tres pasos, sin apuro</h2>
+
+    <div class="space-y-0">
+      <div class="flex gap-6">
+        <div class="flex flex-col items-center">
+          <div class="w-3 h-3 rounded-full" style="background:var(--sage);"></div>
+          <div class="step-line w-px flex-1"></div>
+        </div>
+        <div class="pb-12">
+          <h3 class="font-display text-xl mb-1">Consulta y diagnóstico</h3>
+          <p style="color:var(--ink);opacity:.75;">Miramos tu piel de cerca antes de recomendar nada. Sin protocolos genéricos.</p>
+        </div>
+      </div>
+      <div class="flex gap-6">
+        <div class="flex flex-col items-center">
+          <div class="w-3 h-3 rounded-full" style="background:var(--sage);"></div>
+          <div class="step-line w-px flex-1"></div>
+        </div>
+        <div class="pb-12">
+          <h3 class="font-display text-xl mb-1">Plan personalizado</h3>
+          <p style="color:var(--ink);opacity:.75;">Definimos juntas cuántas sesiones tiene sentido, y por qué.</p>
+        </div>
+      </div>
+      <div class="flex gap-6">
+        <div class="flex flex-col items-center">
+          <div class="w-3 h-3 rounded-full" style="background:var(--sage);"></div>
+        </div>
+        <div>
+          <h3 class="font-display text-xl mb-1">Seguimiento</h3>
+          <p style="color:var(--ink);opacity:.75;">Ajustamos el plan según cómo responde tu piel, sesión a sesión.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-5 gap-10 items-start">
+  <div class="md:col-span-2">
+    <p class="eyebrow mb-3">QUIÉN TE ATIENDE</p>
+    <h2 class="font-display text-3xl md:text-4xl" style="color:var(--sage-deep);">Cosmetóloga a cargo</h2>
+  </div>
+  <div class="md:col-span-3 leading-relaxed space-y-4" style="color:var(--ink);opacity:.8;">
+    <p>Piel Estudio es un consultorio chico, pensado para atención personalizada: un turno, una piel, un plan.</p>
+    <p>Trabajamos con equipamiento profesional y protocolos actualizados, pero sin perder lo esencial: escuchar antes de tratar.</p>
+  </div>
+</section>
+
+<!-- HORARIOS + UBICACION -->
+<section class="border-y" style="background:#fff; border-color:var(--line);">
+  <div class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12">
+    <div>
+      <p class="eyebrow mb-3">CUÁNDO VENIR</p>
+      <h2 class="font-display text-3xl mb-8" style="color:var(--sage-deep);">Horarios</h2>
+      <dl class="space-y-3 text-sm">
+        <div class="flex justify-between border-b pb-3" style="border-color:var(--line);">
+          <dt style="opacity:.7;">Lun — Vie</dt><dd>9:00 — 19:00</dd>
+        </div>
+        <div class="flex justify-between border-b pb-3" style="border-color:var(--line);">
+          <dt style="opacity:.7;">Sábado</dt><dd>9:00 — 13:00</dd>
+        </div>
+        <div class="flex justify-between pb-3">
+          <dt style="opacity:.7;">Domingo</dt><dd style="color:var(--clay-2);">Cerrado</dd>
+        </div>
+      </dl>
+    </div>
+    <div>
+      <p class="eyebrow mb-3">DÓNDE ESTAMOS</p>
+      <h2 class="font-display text-3xl mb-8" style="color:var(--sage-deep);">Nueva Córdoba</h2>
+      <div class="aspect-video rounded-sm overflow-hidden border" style="border-color:var(--line);">
+        <iframe
+          src="https://www.google.com/maps?q=Nueva+Cordoba,Cordoba,Argentina&output=embed"
+          width="100%" height="100%" style="border:0;" loading="lazy" title="Ubicación Piel Estudio"></iframe>
+      </div>
+      <p class="mt-4 text-sm" style="opacity:.7;">Av. Hipólito Yrigoyen 480, Nueva Córdoba</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO / CTA FINAL -->
+<section id="contacto" class="max-w-6xl mx-auto px-6 py-24 text-center">
+  <h2 class="font-display text-4xl md:text-5xl mb-6" style="color:var(--sage-deep);">Reservá tu consulta</h2>
+  <p class="max-w-md mx-auto mb-9" style="opacity:.75;">Te respondemos por WhatsApp el mismo día para coordinar el turno.</p>
+  <a href="https://wa.me/5493511234567?text=Hola!%20Quiero%20consultar%20por%20un%20turno" target="_blank" rel="noopener"
+     class="inline-flex items-center gap-2 text-white font-medium px-8 py-4 rounded-sm transition-colors focus-ring text-lg"
+     style="background:var(--clay-2);">
+    Escribir por WhatsApp
+  </a>
+</section>
+
+<footer class="border-t" style="border-color:var(--line);">
+  <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm" style="opacity:.75;">
+    <p class="font-display italic">Piel Estudio</p>
+    <p>Av. Hipólito Yrigoyen 480, Nueva Córdoba — Córdoba, Argentina</p>
+    <div class="flex gap-5">
+      <a href="#" class="hover:opacity-100 focus-ring">Instagram</a>
+      <a href="https://wa.me/5493511234567" class="hover:opacity-100 focus-ring">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/5493511234567?text=Hola!%20Quiero%20consultar%20por%20un%20turno" target="_blank" rel="noopener"
+   class="fixed bottom-5 right-5 z-50 bg-[#25D366] hover:brightness-110 text-white rounded-full w-14 h-14 flex items-center justify-center shadow-lg focus-ring"
+   aria-label="Escribir por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2C6.478 2 2 6.477 2 12c0 1.892.52 3.664 1.428 5.18L2.05 22l4.955-1.298A9.94 9.94 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm5.657 15.657A8.44 8.44 0 0112 20.5a8.4 8.4 0 01-4.288-1.176l-.307-.183-3.02.791.807-2.944-.2-.303A8.4 8.4 0 013.5 12c0-4.687 3.813-8.5 8.5-8.5s8.5 3.813 8.5 8.5-3.813 8.5-8.5 8.5z"/></svg>
+</a>
+
+<script>
+  document.getElementById('menuBtn').addEventListener('click', function(){
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  });
+</script>
+
+</body>
+</html>
